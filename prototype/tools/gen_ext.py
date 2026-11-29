@@ -302,13 +302,15 @@ class Form:
         return (f'{t}\t<ContextMenu name="{name}КонтекстноеМеню" id="{self.nid()}"/>\n'
                 f'{t}\t<ExtendedTooltip name="{name}РасширеннаяПодсказка" id="{self.nid()}"/>')
 
-    def input(self, name, path, title=None, ro=False, ind=2, events=None, extra=''):
+    def input(self, name, path, title=None, ro=False, ind=2, events=None, extra='', width=None):
         t = '\t' * ind
         s = f'{t}<InputField name="{name}" id="{self.nid()}">\n{t}\t<DataPath>{path}</DataPath>\n'
         if ro:
             s += f'{t}\t<ReadOnly>true</ReadOnly>\n'
         if title:
             s += loc('Title', title, ind + 1) + '\n'
+        if width:
+            s += f'{t}\t<Width>{width}</Width>\n'
         if extra:
             s += extra + '\n'
         s += self._tail(name, t)
@@ -389,7 +391,7 @@ class Form:
         if events:
             s += '\n'
         s += f'{t}\t<ChildItems>\n'
-        s += '\n'.join(self.input(cn, cp, ro=cro, ind=ind + 2) for cn, cp, cro in columns)
+        s += '\n'.join(self.input(c[0], c[1], ro=c[2], ind=ind + 2, width=(c[3] if len(c) > 3 else None)) for c in columns)
         s += f'\n{t}\t</ChildItems>\n{t}</Table>'
         return s
 
@@ -490,7 +492,8 @@ def form_invitations():
         ('Совещание', 'Совещание', MEETING), ('Когда', 'Когда', 'string:40'), ('Тема', 'Тема', 'string:150'),
         ('Начало', 'Начало', 'datetime'),
         ('Окончание', 'Окончание', 'datetime'), ('Организатор', 'Организатор', USERS),
-        ('СтатусОтвета', 'Мой ответ', E_ANSWER), ('ПричинаОтказа', 'Причина отказа', 'string:0')])
+        ('СтатусОтвета', 'Мой ответ', E_ANSWER), ('ПричинаОтказа', 'Причина отказа', 'string:0'),
+        ('СтатусСовещания', 'Статус совещания', E_STATUS), ('Комментарий', 'Комментарий организатора', 'string:0')])
     f.attr('ТолькоБудущие', 'Только будущие', 'boolean')
     f.command('Участвую', 'Участвую', 'Подтвердить участие в выбранном совещании')
     f.command('НеМогу', 'Не могу', 'Отказаться от участия с указанием причины')
@@ -498,10 +501,12 @@ def form_invitations():
     items = [
         f.group('Шапка', lambda i: [f.checkbox('ТолькоБудущие', 'ТолькоБудущие', ind=i)]),
         f.table('Приглашения', 'Приглашения', [
-            ('ПриглашенияКогда', 'Приглашения.Когда', True), ('ПриглашенияТема', 'Приглашения.Тема', True),
-            ('ПриглашенияСтатусОтвета', 'Приглашения.СтатусОтвета', True),
+            ('ПриглашенияКогда', 'Приглашения.Когда', True, 14), ('ПриглашенияТема', 'Приглашения.Тема', True, 28),
+            ('ПриглашенияСтатусСовещания', 'Приглашения.СтатусСовещания', True, 12),
+            ('ПриглашенияСтатусОтвета', 'Приглашения.СтатусОтвета', True, 10),
             ('ПриглашенияПричинаОтказа', 'Приглашения.ПричинаОтказа', True),
-            ('ПриглашенияОрганизатор', 'Приглашения.Организатор', True)],
+            ('ПриглашенияОрганизатор', 'Приглашения.Организатор', True),
+            ('ПриглашенияКомментарий', 'Приглашения.Комментарий', True)],
             buttons=[('Участвую', 'Участвую'), ('НеМогу', 'НеМогу'), ('Обновить', 'Обновить')], ro=True,
             events=[('Selection', 'ПриглашенияВыбор')]),
     ]
@@ -601,7 +606,8 @@ def role():
     objs = [('Catalog', f'{P}РесурсыВстреч'), ('Document', f'{P}Совещание'),
             ('InformationRegister', f'{P}БроньРесурсов'), ('InformationRegister', f'{P}ЗанятостьУчастников'),
             ('Subsystem', f'{P}Совещания')]
-    objs += [('DataProcessor', n) for n in children['DataProcessor']]
+    # «Заполнение тестовыми данными» — только для администратора (у него «Полные права»)
+    objs += [('DataProcessor', n) for n in children['DataProcessor'] if n != f'{P}ЗаполнениеТестовымиДанными']
     body = ''
     for kind, n in objs:
         body += f'\t<object>\n\t\t<name>{kind}.{n}</name>\n'

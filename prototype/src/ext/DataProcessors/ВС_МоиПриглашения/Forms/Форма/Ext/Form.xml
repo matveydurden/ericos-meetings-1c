@@ -93,32 +93,48 @@
 				<InputField name="ПриглашенияКогда" id="26">
 					<DataPath>Приглашения.Когда</DataPath>
 					<ReadOnly>true</ReadOnly>
+					<Width>14</Width>
 					<ContextMenu name="ПриглашенияКогдаКонтекстноеМеню" id="27"/>
 					<ExtendedTooltip name="ПриглашенияКогдаРасширеннаяПодсказка" id="28"/>
 				</InputField>
 				<InputField name="ПриглашенияТема" id="29">
 					<DataPath>Приглашения.Тема</DataPath>
 					<ReadOnly>true</ReadOnly>
+					<Width>28</Width>
 					<ContextMenu name="ПриглашенияТемаКонтекстноеМеню" id="30"/>
 					<ExtendedTooltip name="ПриглашенияТемаРасширеннаяПодсказка" id="31"/>
 				</InputField>
-				<InputField name="ПриглашенияСтатусОтвета" id="32">
+				<InputField name="ПриглашенияСтатусСовещания" id="32">
+					<DataPath>Приглашения.СтатусСовещания</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<Width>12</Width>
+					<ContextMenu name="ПриглашенияСтатусСовещанияКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ПриглашенияСтатусСовещанияРасширеннаяПодсказка" id="34"/>
+				</InputField>
+				<InputField name="ПриглашенияСтатусОтвета" id="35">
 					<DataPath>Приглашения.СтатусОтвета</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияСтатусОтветаКонтекстноеМеню" id="33"/>
-					<ExtendedTooltip name="ПриглашенияСтатусОтветаРасширеннаяПодсказка" id="34"/>
+					<Width>10</Width>
+					<ContextMenu name="ПриглашенияСтатусОтветаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ПриглашенияСтатусОтветаРасширеннаяПодсказка" id="37"/>
 				</InputField>
-				<InputField name="ПриглашенияПричинаОтказа" id="35">
+				<InputField name="ПриглашенияПричинаОтказа" id="38">
 					<DataPath>Приглашения.ПричинаОтказа</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияПричинаОтказаКонтекстноеМеню" id="36"/>
-					<ExtendedTooltip name="ПриглашенияПричинаОтказаРасширеннаяПодсказка" id="37"/>
+					<ContextMenu name="ПриглашенияПричинаОтказаКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПриглашенияПричинаОтказаРасширеннаяПодсказка" id="40"/>
 				</InputField>
-				<InputField name="ПриглашенияОрганизатор" id="38">
+				<InputField name="ПриглашенияОрганизатор" id="41">
 					<DataPath>Приглашения.Организатор</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияОрганизаторКонтекстноеМеню" id="39"/>
-					<ExtendedTooltip name="ПриглашенияОрганизаторРасширеннаяПодсказка" id="40"/>
+					<ContextMenu name="ПриглашенияОрганизаторКонтекстноеМеню" id="42"/>
+					<ExtendedTooltip name="ПриглашенияОрганизаторРасширеннаяПодсказка" id="43"/>
+				</InputField>
+				<InputField name="ПриглашенияКомментарий" id="44">
+					<DataPath>Приглашения.Комментарий</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ПриглашенияКомментарийКонтекстноеМеню" id="45"/>
+					<ExtendedTooltip name="ПриглашенияКомментарийРасширеннаяПодсказка" id="46"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -231,6 +247,32 @@
 						<v8:item>
 							<v8:lang>ru</v8:lang>
 							<v8:content>Причина отказа</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СтатусСовещания" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус совещания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.ВС_СтатусыСовещания</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Комментарий" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комментарий организатора</v8:content>
 						</v8:item>
 					</Title>
 					<Type>
