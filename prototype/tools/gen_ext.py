@@ -708,6 +708,7 @@ def main():
     document()
     common_module(f'{P}Тесты', server=True, server_call=True)
     common_module(f'{P}ТестыКлиент', server=False, client=True)
+    common_module(f'{P}КомандыКлиент', server=False, client=True)
     common_module(f'{P}Совещания', server=True, server_call=True)
     common_module(f'{P}Занятость', server=True, server_call=True)
     common_module(f'{P}Метрики', server=True, server_call=True)
