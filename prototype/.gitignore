@@ -1,3 +1,5 @@
 .ref/
 dist/*
 !dist/*.cfe
+__pycache__/
+.superpowers/
