@@ -353,12 +353,14 @@ class Form:
               f'{t}\t<ChildItems>\n' + '\n'.join(items(ind + 2)) + f'\n{t}\t</ChildItems>\n{t}</UsualGroup>')
         return s
 
-    def table(self, name, path, columns, ind=2, buttons=(), ro=False, events=None, std_buttons=False, height=None):
+    def table(self, name, path, columns, ind=2, buttons=(), ro=False, events=None, std_buttons=False, height=None, width=None):
         """columns: список (имяЭлемента, путь, только_чтение)."""
         t = '\t' * ind
         s = f'{t}<Table name="{name}" id="{self.nid()}">\n{t}\t<Representation>List</Representation>\n'
         if ro:
             s += f'{t}\t<ReadOnly>true</ReadOnly>\n'
+        if width:
+            s += f'{t}\t<Width>{width}</Width>\n'
         if height:
             s += f'{t}\t<HeightInTableRows>{height}</HeightInTableRows>\n'
         s += f'{t}\t<AutoInsertNewRow>true</AutoInsertNewRow>\n'
@@ -485,7 +487,8 @@ def form_invitations():
     f = Form('Мои приглашения на совещания')
     f.events = [('OnCreateAtServer', 'ПриСозданииНаСервере')]
     f.attr('Приглашения', 'Приглашения', columns=[
-        ('Совещание', 'Совещание', MEETING), ('Тема', 'Тема', 'string:150'), ('Начало', 'Начало', 'datetime'),
+        ('Совещание', 'Совещание', MEETING), ('Когда', 'Когда', 'string:40'), ('Тема', 'Тема', 'string:150'),
+        ('Начало', 'Начало', 'datetime'),
         ('Окончание', 'Окончание', 'datetime'), ('Организатор', 'Организатор', USERS),
         ('СтатусОтвета', 'Мой ответ', E_ANSWER), ('ПричинаОтказа', 'Причина отказа', 'string:0')])
     f.attr('ТолькоБудущие', 'Только будущие', 'boolean')
@@ -495,10 +498,10 @@ def form_invitations():
     items = [
         f.group('Шапка', lambda i: [f.checkbox('ТолькоБудущие', 'ТолькоБудущие', ind=i)]),
         f.table('Приглашения', 'Приглашения', [
-            ('ПриглашенияНачало', 'Приглашения.Начало', True), ('ПриглашенияОкончание', 'Приглашения.Окончание', True),
-            ('ПриглашенияТема', 'Приглашения.Тема', True), ('ПриглашенияОрганизатор', 'Приглашения.Организатор', True),
+            ('ПриглашенияКогда', 'Приглашения.Когда', True), ('ПриглашенияТема', 'Приглашения.Тема', True),
             ('ПриглашенияСтатусОтвета', 'Приглашения.СтатусОтвета', True),
-            ('ПриглашенияПричинаОтказа', 'Приглашения.ПричинаОтказа', True)],
+            ('ПриглашенияПричинаОтказа', 'Приглашения.ПричинаОтказа', True),
+            ('ПриглашенияОрганизатор', 'Приглашения.Организатор', True)],
             buttons=[('Участвую', 'Участвую'), ('НеМогу', 'НеМогу'), ('Обновить', 'Обновить')], ro=True,
             events=[('Selection', 'ПриглашенияВыбор')]),
     ]
@@ -526,9 +529,9 @@ def form_grid():
         f.group('Основная', lambda i: [
             f.group('Отбор', lambda j: [
                 f.table('Участники', 'Участники', [('УчастникиПользователь', 'Участники.Пользователь', False)],
-                        ind=j, std_buttons=True, height=8),
+                        ind=j, std_buttons=True, height=8, width=26),
                 f.table('Ресурсы', 'Ресурсы', [('РесурсыРесурс', 'Ресурсы.Ресурс', False)],
-                        ind=j, std_buttons=True, height=5)], ind=i, horizontal=False),
+                        ind=j, std_buttons=True, height=5, width=26)], ind=i, horizontal=False),
             f.spreadsheet('Сетка', 'Сетка', ind=i, events=[('DetailProcessing', 'СеткаОбработкаРасшифровки')])]),
     ]
     return f.render(items)

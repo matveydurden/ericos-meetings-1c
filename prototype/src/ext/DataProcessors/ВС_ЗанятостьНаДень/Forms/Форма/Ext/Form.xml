@@ -63,6 +63,7 @@
 					<ChildItems>
 						<Table name="Участники" id="17">
 							<Representation>List</Representation>
+							<Width>26</Width>
 							<HeightInTableRows>8</HeightInTableRows>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<DataPath>Участники</DataPath>
@@ -105,6 +106,7 @@
 						</Table>
 						<Table name="Ресурсы" id="33">
 							<Representation>List</Representation>
+							<Width>26</Width>
 							<HeightInTableRows>5</HeightInTableRows>
 							<AutoInsertNewRow>true</AutoInsertNewRow>
 							<DataPath>Ресурсы</DataPath>

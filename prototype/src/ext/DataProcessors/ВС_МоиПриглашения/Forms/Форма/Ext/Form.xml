@@ -90,41 +90,35 @@
 				<Event name="Selection">ПриглашенияВыбор</Event>
 			</Events>
 			<ChildItems>
-				<InputField name="ПриглашенияНачало" id="26">
-					<DataPath>Приглашения.Начало</DataPath>
+				<InputField name="ПриглашенияКогда" id="26">
+					<DataPath>Приглашения.Когда</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияНачалоКонтекстноеМеню" id="27"/>
-					<ExtendedTooltip name="ПриглашенияНачалоРасширеннаяПодсказка" id="28"/>
+					<ContextMenu name="ПриглашенияКогдаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ПриглашенияКогдаРасширеннаяПодсказка" id="28"/>
 				</InputField>
-				<InputField name="ПриглашенияОкончание" id="29">
-					<DataPath>Приглашения.Окончание</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияОкончаниеКонтекстноеМеню" id="30"/>
-					<ExtendedTooltip name="ПриглашенияОкончаниеРасширеннаяПодсказка" id="31"/>
-				</InputField>
-				<InputField name="ПриглашенияТема" id="32">
+				<InputField name="ПриглашенияТема" id="29">
 					<DataPath>Приглашения.Тема</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияТемаКонтекстноеМеню" id="33"/>
-					<ExtendedTooltip name="ПриглашенияТемаРасширеннаяПодсказка" id="34"/>
+					<ContextMenu name="ПриглашенияТемаКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="ПриглашенияТемаРасширеннаяПодсказка" id="31"/>
 				</InputField>
-				<InputField name="ПриглашенияОрганизатор" id="35">
-					<DataPath>Приглашения.Организатор</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияОрганизаторКонтекстноеМеню" id="36"/>
-					<ExtendedTooltip name="ПриглашенияОрганизаторРасширеннаяПодсказка" id="37"/>
-				</InputField>
-				<InputField name="ПриглашенияСтатусОтвета" id="38">
+				<InputField name="ПриглашенияСтатусОтвета" id="32">
 					<DataPath>Приглашения.СтатусОтвета</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияСтатусОтветаКонтекстноеМеню" id="39"/>
-					<ExtendedTooltip name="ПриглашенияСтатусОтветаРасширеннаяПодсказка" id="40"/>
+					<ContextMenu name="ПриглашенияСтатусОтветаКонтекстноеМеню" id="33"/>
+					<ExtendedTooltip name="ПриглашенияСтатусОтветаРасширеннаяПодсказка" id="34"/>
 				</InputField>
-				<InputField name="ПриглашенияПричинаОтказа" id="41">
+				<InputField name="ПриглашенияПричинаОтказа" id="35">
 					<DataPath>Приглашения.ПричинаОтказа</DataPath>
 					<ReadOnly>true</ReadOnly>
-					<ContextMenu name="ПриглашенияПричинаОтказаКонтекстноеМеню" id="42"/>
-					<ExtendedTooltip name="ПриглашенияПричинаОтказаРасширеннаяПодсказка" id="43"/>
+					<ContextMenu name="ПриглашенияПричинаОтказаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ПриглашенияПричинаОтказаРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="ПриглашенияОрганизатор" id="38">
+					<DataPath>Приглашения.Организатор</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ПриглашенияОрганизаторКонтекстноеМеню" id="39"/>
+					<ExtendedTooltip name="ПриглашенияОрганизаторРасширеннаяПодсказка" id="40"/>
 				</InputField>
 			</ChildItems>
 		</Table>
@@ -152,7 +146,22 @@
 						<v8:Type>cfg:DocumentRef.ВС_Совещание</v8:Type>
 					</Type>
 				</Column>
-				<Column name="Тема" id="2">
+				<Column name="Когда" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Когда</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>40</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Тема" id="3">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -167,7 +176,7 @@
 						</v8:StringQualifiers>
 					</Type>
 				</Column>
-				<Column name="Начало" id="3">
+				<Column name="Начало" id="4">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -181,7 +190,7 @@
 						</v8:DateQualifiers>
 					</Type>
 				</Column>
-				<Column name="Окончание" id="4">
+				<Column name="Окончание" id="5">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -195,7 +204,7 @@
 						</v8:DateQualifiers>
 					</Type>
 				</Column>
-				<Column name="Организатор" id="5">
+				<Column name="Организатор" id="6">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -206,7 +215,7 @@
 						<v8:Type>cfg:CatalogRef.Пользователи</v8:Type>
 					</Type>
 				</Column>
-				<Column name="СтатусОтвета" id="6">
+				<Column name="СтатусОтвета" id="7">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
@@ -217,7 +226,7 @@
 						<v8:Type>cfg:EnumRef.ВС_СтатусыОтвета</v8:Type>
 					</Type>
 				</Column>
-				<Column name="ПричинаОтказа" id="7">
+				<Column name="ПричинаОтказа" id="8">
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
