@@ -29,7 +29,7 @@ docs/             сценарий демо и скриншоты
 ```bash
 scripts/load.sh        # сгенерировать XML и загрузить расширение в базу
 scripts/check.sh       # синтаксический контроль модулей
-scripts/test.sh        # 30 автотестов + проверка 7 форм, код 1 при FAIL
+scripts/test.sh        # 33 автотеста + проверка 7 форм, код 1 при FAIL
 TARGET=unf scripts/load.sh && TARGET=unf scripts/test.sh   # то же в демо-базе УНФ
 TARGET=unf scripts/demo-data.sh                            # заполнить демо-данные
 TARGET=unf scripts/build-cfe.sh                            # собрать dist/ВнутренниеСовещания.cfe

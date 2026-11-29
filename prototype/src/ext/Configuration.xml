@@ -73,9 +73,11 @@
 			<Subsystem>ВС_Совещания</Subsystem>
 			<Role>ВС_ИспользованиеСовещаний</Role>
 			<CommonModule>ВС_Тесты</CommonModule>
+			<CommonModule>ВС_СлужебныйВызовСервера</CommonModule>
 			<CommonModule>ВС_ТестыКлиент</CommonModule>
 			<CommonModule>ВС_КомандыКлиент</CommonModule>
 			<CommonModule>ВС_Совещания</CommonModule>
+			<CommonModule>ВС_СовещанияВызовСервера</CommonModule>
 			<CommonModule>ВС_Занятость</CommonModule>
 			<CommonModule>ВС_Метрики</CommonModule>
 			<CommonModule>ВС_ТестовыеДанные</CommonModule>

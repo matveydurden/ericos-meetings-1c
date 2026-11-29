@@ -709,13 +709,15 @@ def main():
     inforeg(f'{P}ЗанятостьУчастников', 'Занятость участников совещаний', [('Пользователь', 'Пользователь', USERS), ('Совещание', 'Совещание', MEETING)],
             [('Начало', 'Начало', 'datetime'), ('Окончание', 'Окончание', 'datetime')])
     document()
-    common_module(f'{P}Тесты', server=True, server_call=True)
+    common_module(f'{P}Тесты', server=True)
+    common_module(f'{P}СлужебныйВызовСервера', server=True, server_call=True)
     common_module(f'{P}ТестыКлиент', server=False, client=True)
     common_module(f'{P}КомандыКлиент', server=False, client=True)
-    common_module(f'{P}Совещания', server=True, server_call=True)
+    common_module(f'{P}Совещания', server=True)
+    common_module(f'{P}СовещанияВызовСервера', server=True, server_call=True)
     common_module(f'{P}Занятость', server=True, server_call=True)
     common_module(f'{P}Метрики', server=True, server_call=True)
-    common_module(f'{P}ТестовыеДанные', server=True, server_call=True)
+    common_module(f'{P}ТестовыеДанные', server=True)
     data_processor(f'{P}МоиПриглашения', 'Мои приглашения', form_invitations(),
                    'Совещания, куда вас пригласили: ответить «Участвую» или «Не могу»')
     data_processor(f'{P}ЗанятостьНаДень', 'Занятость на день', form_grid(),
