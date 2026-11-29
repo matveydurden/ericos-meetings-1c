@@ -239,7 +239,7 @@ def document():
 \t\t\t<Posting>Allow</Posting>
 \t\t\t<RealTimePosting>Deny</RealTimePosting>
 \t\t\t<RegisterRecordsDeletion>AutoDeleteOnUnpost</RegisterRecordsDeletion>
-\t\t\t<RegisterRecordsWritingOnPost>WriteModified</RegisterRecordsWritingOnPost>
+\t\t\t<RegisterRecordsWritingOnPost>WriteSelected</RegisterRecordsWritingOnPost>
 \t\t\t<SequenceFilling>AutoFill</SequenceFilling>
 \t\t\t<RegisterRecords>
 \t\t\t\t<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.{P}БроньРесурсов</xr:Item>
@@ -701,9 +701,9 @@ def main():
         ('ВидРесурса', 'Вид', E_KIND), ('Вместимость', 'Вместимость, человек', 'number:4,0'),
         ('СсылкаПодключения', 'Ссылка подключения', 'string:500'), ('Комментарий', 'Комментарий', 'string:0')],
         'Переговорные и Zoom-аккаунты')
-    inforeg(f'{P}БроньРесурсов', 'Бронь ресурсов встреч', [('Ресурс', 'Ресурс', RES)],
+    inforeg(f'{P}БроньРесурсов', 'Бронь ресурсов встреч', [('Ресурс', 'Ресурс', RES), ('Совещание', 'Совещание', MEETING)],
             [('Начало', 'Начало', 'datetime'), ('Окончание', 'Окончание', 'datetime')])
-    inforeg(f'{P}ЗанятостьУчастников', 'Занятость участников совещаний', [('Пользователь', 'Пользователь', USERS)],
+    inforeg(f'{P}ЗанятостьУчастников', 'Занятость участников совещаний', [('Пользователь', 'Пользователь', USERS), ('Совещание', 'Совещание', MEETING)],
             [('Начало', 'Начало', 'datetime'), ('Окончание', 'Окончание', 'datetime')])
     document()
     common_module(f'{P}Тесты', server=True, server_call=True)
